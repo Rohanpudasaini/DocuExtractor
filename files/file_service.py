@@ -1,16 +1,14 @@
-import aiofiles
+from abc import ABC, abstractmethod
+
 from fastapi import UploadFile
 
-from lib.errors import BadRequest
 
+class FileService(ABC):
+    @abstractmethod
+    def __init__(self, save_location) -> None: ...
 
-class FileService:
-    def __init__(self, save_loacation) -> None:
-        self.location = save_loacation
+    @abstractmethod
+    async def save(self, file: UploadFile) -> None: ...
 
-    async def save(self, file: UploadFile):
-        if file.content_type != "application/pdf":
-            raise BadRequest("Invalid file format only PDF is supported")
-        async with aiofiles.open(self.location, "wb") as buffer:
-            content = await file.read()
-            await buffer.write(content)
+    @abstractmethod
+    async def parse_file(self) -> str: ...

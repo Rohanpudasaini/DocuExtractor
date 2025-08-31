@@ -6,5 +6,8 @@ dist/
 wheels/
 *.egg-info
 
+mics/
+
 # Virtual environments
-.venv
+.venv*
+

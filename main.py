@@ -3,7 +3,7 @@ from pathlib import Path
 
 from fastapi import FastAPI, File, UploadFile
 
-from files.file_service import FileService
+from files import ServiceFactory
 
 UPLOAD_DIR = Path("uploads")
 UPLOAD_DIR.mkdir(exist_ok=True)
@@ -22,10 +22,13 @@ async def upload(file: UploadFile = File(...)):
         if file.filename
         else UPLOAD_DIR / str(datetime.now())
     )
-    file_service = FileService(dest_path)
-    await file_service.save(file)
+    file_service = ServiceFactory("pdf", dest_path)
+    file_instance = file_service.get_instance()
+    await file_instance.save(file)
+    parsed_text = await file_instance.parse_file()
     return {
         "filename": file.filename,
         "content_type": file.content_type,
         "message": "file saved",
+        "file_content": parsed_text,
     }
