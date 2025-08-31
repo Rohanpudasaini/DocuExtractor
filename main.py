@@ -7,12 +7,12 @@ from files import ServiceFactory
 
 UPLOAD_DIR = Path("uploads")
 UPLOAD_DIR.mkdir(exist_ok=True)
-app = FastAPI(title="SocDumo", version="0.0.1")
+app = FastAPI(title="DocuExtractor", version="0.0.1")
 
 
 @app.get("/")
 async def home():
-    return {"message": "Welcome To SocDumo"}
+    return {"message": "Welcome To DocuExtractor"}
 
 
 @app.post("/upload")
